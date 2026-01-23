@@ -34,20 +34,20 @@ npx playwright install
 ```
 
 ### Exécution des Tests
-Lancer la suite de tests complète :
+
+Deux commandes sont disponibles :
 
 ```bash
+# Lancer les tests BDD (Cucumber)
+npm run bdd
+
+# Ou avec la commande test classique
 npm test
-```
-
-Pour lancer un scénario spécifique (via tags si configurés) ou obtenir plus de détails :
-```bash
-npx cucumber-js tests/features/ekosport.feature --require-module ts-node/register --require tests/steps/*.ts
 ```
 
 ## Structure du Projet (POM)
 
-Le projet suit le modèle **Page Object Model (POM)** pour assurer la maintenabilité :
+Le projet suit le modèle **Page Object Model (POM)** pour une meilleure maintenabilité :
 -   `tests/pages/HomePage.ts` : Gestion de la home, recherche, cookies.
 -   `tests/pages/ProductPage.ts` : Actions sur la fiche produit (ajout panier).
 -   `tests/pages/LoginPage.ts` : Vérifications sur la page de login.
@@ -55,6 +55,10 @@ Le projet suit le modèle **Page Object Model (POM)** pour assurer la maintenabi
 
 ## Difficultés Rencontrées
 
-1.  **Sélecteurs Dynamiques** : Certains éléments (comme les boutons "Ajouter au panier") changent d'ID ou de classe selon le contexte (promo, stock). Solution : Utilisation de sélecteurs robustes basés sur le texte ou `filter()`.
-2.  **Bannière Cookies** : Le pop-up Didomi bloque les interactions au chargement. Solution : Une méthode dédiée `acceptCookies()` appelée au début des scénarios.
-3.  **Synchronisation** : Les résultats de recherche et les filtres (Algolia) chargent dynamiquement. Solution : Utilisation des `await expect(...).toBeVisible()` de Playwright pour gérer l'attente implicite.
+- **Les sélecteurs qui changent** : Les boutons et éléments du site n'ont pas toujours les mêmes identifiants.
+
+- **La bannière cookies** : Le pop-up cookies apparaît au chargement et bloque les interactions.
+
+- **Le chargement dynamique** : Les résultats de recherche mettent du temps à s'afficher.
+
+- **La confirmation d'ajout au panier** : Le message de confirmation n'apparaît pas toujours de la même façon.
